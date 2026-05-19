@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub — Toàn tập</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #484f58;
+  --green: #3fb950;
+  --blue: #58a6ff;
+  --orange: #f0883e;
+  --purple: #bc8cff;
+  --red: #ff7b72;
+  --yellow: #e3b341;
+  --cyan: #76e3ea;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,17,23,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto;
+}
+.nav-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600; font-size: 15px;
+  color: var(--text); padding: 14px 20px 14px 0;
+  border-right: 1px solid var(--border);
+  margin-right: 8px; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav a {
+  font-size: 13px; color: var(--text2);
+  padding: 14px 14px; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav a:hover { color: var(--text); text-decoration: none; border-bottom-color: var(--border); }
+
+/* HERO */
+.hero {
+  padding: 80px 32px 60px;
+  max-width: 900px; margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; letter-spacing: 0.15em;
+  color: var(--green); text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--blue); }
+.hero-sub {
+  font-size: 18px; color: var(--text2);
+  font-weight: 300; max-width: 560px;
+  line-height: 1.6;
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; padding: 4px 10px;
+  border-radius: 4px; border: 1px solid;
+}
+.tag-green { color: var(--green); border-color: rgba(63,185,80,0.3); background: rgba(63,185,80,0.07); }
+.tag-blue { color: var(--blue); border-color: rgba(88,166,255,0.3); background: rgba(88,166,255,0.07); }
+.tag-orange { color: var(--orange); border-color: rgba(240,136,62,0.3); background: rgba(240,136,62,0.07); }
+.tag-purple { color: var(--purple); border-color: rgba(188,140,255,0.3); background: rgba(188,140,255,0.07); }
+
+/* LAYOUT */
+.page { max-width: 900px; margin: 0 auto; padding: 0 32px 80px; }
+
+/* SECTION */
+.section { padding: 56px 0 0; }
+.section-header {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--text3);
+}
+.section h2 {
+  font-size: 22px; font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.section-color-green h2 { color: var(--green); }
+.section-color-blue h2 { color: var(--blue); }
+.section-color-orange h2 { color: var(--orange); }
+.section-color-purple h2 { color: var(--purple); }
+.section-color-red h2 { color: var(--red); }
+.section-color-yellow h2 { color: var(--yellow); }
+.section-color-cyan h2 { color: var(--cyan); }
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--text3); }
+.card-icon { font-size: 22px; margin-bottom: 10px; }
+.card h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; font-weight: 600;
+  color: var(--text); margin-bottom: 8px;
+}
+.card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.card-accent { border-left: 3px solid; }
+.card-accent-green { border-left-color: var(--green); }
+.card-accent-blue { border-left-color: var(--blue); }
+.card-accent-orange { border-left-color: var(--orange); }
+.card-accent-purple { border-left-color: var(--purple); }
+.card-accent-red { border-left-color: var(--red); }
+.card-accent-yellow { border-left-color: var(--yellow); }
+.card-accent-cyan { border-left-color: var(--cyan); }
+
+/* CODE BLOCK */
+.code-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.code-header {
+  background: var(--bg3);
+  padding: 8px 16px;
+  font-size: 11px; color: var(--text2);
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.code-dot { width: 10px; height: 10px; border-radius: 50%; }
+.code-body { padding: 16px; font-size: 13px; line-height: 1.8; overflow-x: auto; }
+.code-body .cmd { color: var(--blue); }
+.code-body .cmt { color: var(--text3); }
+.code-body .str { color: var(--orange); }
+.code-body .kw { color: var(--purple); }
+.code-body .ok { color: var(--green); }
+
+/* FLOW */
+.flow {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 0; margin: 16px 0;
+}
+.flow-step {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13px;
+}
+.flow-step .step-label { font-size: 10px; color: var(--text3); font-family: 'IBM Plex Mono', monospace; margin-bottom: 4px; }
+.flow-step .step-name { color: var(--text); font-weight: 600; }
+.flow-arrow { color: var(--text3); padding: 0 8px; font-size: 18px; }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 10px 14px;
+  background: var(--bg3); color: var(--text2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+td:first-child { color: var(--text); font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* CALLOUT */
+.callout {
+  border-radius: 8px; padding: 16px 20px;
+  font-size: 13px; line-height: 1.7;
+  margin: 16px 0; display: flex; gap: 12px;
+}
+.callout-green { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.2); }
+.callout-blue { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); }
+.callout-orange { background: rgba(240,136,62,0.08); border: 1px solid rgba(240,136,62,0.2); }
+.callout-purple { background: rgba(188,140,255,0.08); border: 1px solid rgba(188,140,255,0.2); }
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { color: var(--text2); }
+.callout-body strong { color: var(--text); }
+
+/* PROSE */
+.prose { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 20px; }
+.prose strong { color: var(--text); }
+.prose code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; background: var(--bg3);
+  padding: 2px 6px; border-radius: 4px;
+  color: var(--orange);
+}
+
+/* BADGE */
+.badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; padding: 2px 7px;
+  border-radius: 99px; margin-left: 6px;
+  vertical-align: middle;
+}
+.badge-green { background: rgba(63,185,80,0.15); color: var(--green); }
+.badge-blue { background: rgba(88,166,255,0.15); color: var(--blue); }
+.badge-orange { background: rgba(240,136,62,0.15); color: var(--orange); }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px;
+  text-align: center;
+  font-size: 12px; color: var(--text3);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 40px 20px 40px; }
+  .page { padding: 0 20px 60px; }
+  .nav { padding: 0 16px; }
+  .cards { grid-template-columns: 1fr; }
+  .flow { flex-direction: column; align-items: flex-start; }
+  .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <svg width="20" height="20" viewBox="0 0 98 96" fill="currentColor"><path d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/></svg>
+    GitHub / Toàn tập
+  </div>
+  <a href="#concept">Khái niệm</a>
+  <a href="#workflow">Workflow</a>
+  <a href="#branch">Branch</a>
+  <a href="#collab">Cộng tác</a>
+  <a href="#actions">Actions</a>
+  <a href="#pages">Pages</a>
+  <a href="#advanced">Nâng cao</a>
+  <a href="#cli">CLI</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">// Tài liệu cá nhân — từ 0 đến thành thạo</div>
+  <h1>Tất cả về<br><span>GitHub</span></h1>
+  <p class="hero-sub">Không phải tutorial copy-paste. Đây là mental model — hiểu đúng bản chất, dùng được mọi thứ.</p>
+  <div class="tag-row">
+    <span class="tag tag-green">Version Control</span>
+    <span class="tag tag-blue">Collaboration</span>
+    <span class="tag tag-orange">CI/CD</span>
+    <span class="tag tag-purple">Hosting</span>
+    <span class="tag tag-green">Automation</span>
+    <span class="tag tag-blue">Open Source</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- SECTION 1: KHÁI NIỆM -->
+  <div class="section section-color-green" id="concept">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Khái niệm cốt lõi</h2>
+    </div>
+
+    <p class="prose"><strong>Git ≠ GitHub.</strong> Git là công cụ (phần mềm chạy trên máy bạn, track thay đổi). GitHub là nền tảng web dùng Git làm nền, cộng thêm hàng trăm tính năng cộng tác, automation, hosting...</p>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">📁</div>
+        <h3>Repository (repo)</h3>
+        <p>Một folder dự án + toàn bộ lịch sử thay đổi từ trước đến nay. Mỗi repo độc lập, có thể public hoặc private.</p>
+      </div>
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">💾</div>
+        <h3>Commit</h3>
+        <p>Một "snapshot" của code tại 1 thời điểm. Mỗi commit có ID duy nhất, tác giả, timestamp, và message mô tả thay đổi.</p>
+      </div>
+      <div class="card card-accent card-accent-orange">
+        <div class="card-icon">🌿</div>
+        <h3>Branch</h3>
+        <p>Bản sao song song của repo để thử nghiệm/phát triển mà không ảnh hưởng bản chính. Branch <code>main</code> là bản gốc.</p>
+      </div>
+      <div class="card card-accent card-accent-purple">
+        <div class="card-icon">🔀</div>
+        <h3>Merge</h3>
+        <p>Gộp thay đổi từ branch này vào branch khác. Thường dùng Pull Request để merge có review trước.</p>
+      </div>
+      <div class="card card-accent card-accent-red">
+        <div class="card-icon">🍴</div>
+        <h3>Fork</h3>
+        <p>Copy toàn bộ 1 repo của người khác về tài khoản của bạn. Dùng để contribute vào open source hoặc tạo nhánh riêng.</p>
+      </div>
+      <div class="card card-accent card-accent-yellow">
+        <div class="card-icon">📥</div>
+        <h3>Clone</h3>
+        <p>Tải repo từ GitHub về máy local. Khác download: clone giữ toàn bộ lịch sử và kết nối với remote.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-blue" style="margin-top:24px;">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>Mental model cho dân BI:</strong> Repo = Excel workbook. Commit = version history mỗi lần Save. Branch = tạo bản copy để thử công thức mới, không sợ hỏng bản gốc. Merge = copy sheet thử nghiệm vào workbook chính khi đã ổn.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WORKFLOW -->
+  <div class="section section-color-blue" id="workflow">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Git Workflow — vòng lặp cơ bản</h2>
+    </div>
+
+    <p class="prose">Dù làm gì trên GitHub, đều lặp đi lặp lại vòng này:</p>
+
+    <div class="flow">
+      <div class="flow-step"><div class="step-label">LOCAL</div><div class="step-name">✏️ Sửa file</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">GIT</div><div class="step-name">📌 Stage (git add)</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">GIT</div><div class="step-name">💾 Commit</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">GITHUB</div><div class="step-name">☁️ Push</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">TEAM</div><div class="step-name">👀 Review / Merge</div></div>
+    </div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dot" style="background:#ff5f57"></div>
+        <div class="code-dot" style="background:#febc2e"></div>
+        <div class="code-dot" style="background:#28c840"></div>
+        Terminal — workflow cơ bản
+      </div>
+      <div class="code-body">
+<span class="cmt"># Clone repo về máy lần đầu</span><br>
+<span class="cmd">git clone</span> <span class="str">https://github.com/user/repo.git</span><br><br>
+<span class="cmt"># Sau khi sửa file...</span><br>
+<span class="cmd">git add</span> .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># stage tất cả thay đổi</span><br>
+<span class="cmd">git commit</span> -m <span class="str">"cập nhật nội dung tháng 6"</span><br>
+<span class="cmd">git push</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># đẩy lên GitHub</span><br><br>
+<span class="cmt"># Kéo thay đổi từ GitHub về máy</span><br>
+<span class="cmd">git pull</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Lệnh</th><th>Tương đương</th><th>Dùng khi</th></tr>
+        <tr><td>git status</td><td>Xem file nào đang thay đổi</td><td>Trước khi commit, kiểm tra có gì</td></tr>
+        <tr><td>git log</td><td>Xem lịch sử commit</td><td>Muốn xem ai sửa gì, lúc nào</td></tr>
+        <tr><td>git diff</td><td>So sánh trước/sau</td><td>Xem cụ thể thay đổi những gì</td></tr>
+        <tr><td>git stash</td><td>Cất tạm thay đổi</td><td>Cần switch branch nhưng chưa muốn commit</td></tr>
+        <tr><td>git reset</td><td>Hoàn tác commit</td><td>Commit nhầm, muốn undo</td></tr>
+        <tr><td>git revert</td><td>Tạo commit ngược</td><td>Hoàn tác an toàn mà không xóa lịch sử</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 3: BRANCH -->
+  <div class="section section-color-orange" id="branch">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Branch & Pull Request</h2>
+    </div>
+
+    <p class="prose">Branch là tính năng mạnh nhất của Git. Giúp nhiều người làm việc song song mà không đè lên nhau, và cho phép thử nghiệm an toàn.</p>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-orange">
+        <div class="card-icon">🌿</div>
+        <h3>Tạo & switch branch</h3>
+        <p>Tạo branch mới để làm 1 tính năng. Làm xong mới merge vào main. Branch bị xóa sau khi merge.</p>
+      </div>
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">📋</div>
+        <h3>Pull Request (PR)</h3>
+        <p>Yêu cầu merge branch vào main. Có thể comment, review từng dòng code, request changes, approve. Không merge được nếu chưa approve.</p>
+      </div>
+      <div class="card card-accent card-accent-red">
+        <div class="card-icon">⚠️</div>
+        <h3>Merge Conflict</h3>
+        <p>Khi 2 người sửa cùng 1 dòng, Git không biết giữ bản nào. Phải resolve thủ công — chọn giữ bản nào hoặc gộp cả hai.</p>
+      </div>
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">🔒</div>
+        <h3>Branch Protection</h3>
+        <p>Khóa branch main, không ai push thẳng được. Bắt buộc phải qua PR + review. Quan trọng trong team.</p>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dot" style="background:#ff5f57"></div>
+        <div class="code-dot" style="background:#febc2e"></div>
+        <div class="code-dot" style="background:#28c840"></div>
+        Branch workflow
+      </div>
+      <div class="code-body">
+<span class="cmt"># Tạo branch mới và switch sang</span><br>
+<span class="cmd">git checkout</span> -b <span class="str">feature/them-tinh-nang-moi</span><br><br>
+<span class="cmt"># Làm việc, commit như bình thường...</span><br>
+<span class="cmd">git push</span> -u origin <span class="str">feature/them-tinh-nang-moi</span><br><br>
+<span class="cmt"># Sau đó tạo Pull Request trên GitHub UI</span><br>
+<span class="cmt"># → Review → Approve → Merge → Done</span><br><br>
+<span class="cmt"># Xóa branch sau khi merge</span><br>
+<span class="cmd">git branch</span> -d <span class="str">feature/them-tinh-nang-moi</span>
+      </div>
+    </div>
+
+    <div class="callout callout-orange">
+      <div class="callout-icon">🏷️</div>
+      <div class="callout-body"><strong>Naming convention branch phổ biến:</strong> <code>feature/ten-tinh-nang</code> · <code>fix/bug-gi-do</code> · <code>hotfix/loi-nghiem-trong</code> · <code>chore/cap-nhat-dependency</code></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: COLLABORATION -->
+  <div class="section section-color-purple" id="collab">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Cộng tác & quản lý team</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-purple">
+        <div class="card-icon">👥</div>
+        <h3>Organizations</h3>
+        <p>Tài khoản tập thể cho công ty/team. Có thể tạo nhiều repo, phân quyền theo team, quản lý member tập trung.</p>
+      </div>
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">🔑</div>
+        <h3>Roles & Permissions</h3>
+        <p>Read (chỉ xem) · Triage (quản lý issues) · Write (push code) · Maintain (quản lý repo) · Admin (toàn quyền)</p>
+      </div>
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">🐛</div>
+        <h3>Issues</h3>
+        <p>Hệ thống ticket để track bug, feature request, task. Có label, assignee, milestone, project board. Như Jira nhưng nhẹ hơn.</p>
+      </div>
+      <div class="card card-accent card-accent-orange">
+        <div class="card-icon">🗂️</div>
+        <h3>Projects</h3>
+        <p>Kanban board tích hợp với Issues và PRs. Tạo workflow: Todo → In Progress → Done. Automation được.</p>
+      </div>
+      <div class="card card-accent card-accent-yellow">
+        <div class="card-icon">📝</div>
+        <h3>Wiki</h3>
+        <p>Tài liệu dự án ngay trong repo. Viết bằng Markdown. Dùng cho onboarding, architecture docs, runbook.</p>
+      </div>
+      <div class="card card-accent card-accent-cyan">
+        <div class="card-icon">💬</div>
+        <h3>Discussions</h3>
+        <p>Forum dạng Q&A cho cộng đồng hoặc team. Khác Issues ở chỗ không nhất thiết phải resolve — dùng để thảo luận.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <p class="prose"><strong>Code Review flow trong PR:</strong></p>
+    <div class="flow">
+      <div class="flow-step"><div class="step-label">DEV</div><div class="step-name">🔀 Tạo PR</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">REVIEWER</div><div class="step-name">👀 Review code</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">DEV</div><div class="step-name">🔧 Fix theo feedback</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">REVIEWER</div><div class="step-name">✅ Approve</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-label">MERGE</div><div class="step-name">🎉 Done</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: ACTIONS -->
+  <div class="section section-color-yellow" id="actions">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>GitHub Actions — Tự động hóa</h2>
+    </div>
+
+    <p class="prose">GitHub Actions là engine CI/CD tích hợp sẵn. Viết file YAML mô tả "khi X xảy ra thì làm Y". Cực mạnh, miễn phí cho public repo.</p>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-yellow">
+        <div class="card-icon">🔁</div>
+        <h3>CI — Continuous Integration</h3>
+        <p>Mỗi khi push code: tự chạy test, lint, build. Báo đỏ ngay nếu có lỗi. Không merge được nếu CI fail.</p>
+      </div>
+      <div class="card card-accent card-accent-orange">
+        <div class="card-icon">🚀</div>
+        <h3>CD — Continuous Deployment</h3>
+        <p>Sau khi merge vào main: tự deploy lên server/cloud. Code lên production mà không cần làm tay.</p>
+      </div>
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">⏰</div>
+        <h3>Scheduled Jobs</h3>
+        <p>Chạy task theo lịch (cron). Ví dụ: mỗi sáng 8h tự gửi report, mỗi tuần tự backup database.</p>
+      </div>
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">🤖</div>
+        <h3>Event Triggers</h3>
+        <p>Trigger khi: push, PR opened, issue created, release published, comment thêm vào... Gần như mọi event đều trigger được.</p>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dot" style="background:#ff5f57"></div>
+        <div class="code-dot" style="background:#febc2e"></div>
+        <div class="code-dot" style="background:#28c840"></div>
+        .github/workflows/deploy.yml — ví dụ CI/CD đơn giản
+      </div>
+      <div class="code-body">
+<span class="kw">name:</span> Deploy to Production<br><br>
+<span class="kw">on:</span><br>
+&nbsp;&nbsp;<span class="kw">push:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">branches:</span> [<span class="str">main</span>]<br><br>
+<span class="kw">jobs:</span><br>
+&nbsp;&nbsp;<span class="kw">deploy:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">runs-on:</span> <span class="str">ubuntu-latest</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">steps:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="kw">uses:</span> <span class="str">actions/checkout@v3</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="kw">name:</span> <span class="str">Run tests</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">run:</span> <span class="cmd">npm test</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="kw">name:</span> <span class="str">Deploy</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">run:</span> <span class="cmd">npm run deploy</span>
+      </div>
+    </div>
+
+    <div class="callout callout-purple">
+      <div class="callout-icon">🧩</div>
+      <div class="callout-body"><strong>GitHub Marketplace</strong> có hàng nghìn Actions có sẵn: deploy lên AWS/GCP/Azure, gửi Slack notification, tạo release notes tự động, sync với Jira... Dùng lại, không cần viết từ đầu.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: PAGES & PACKAGES -->
+  <div class="section section-color-cyan" id="pages">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>GitHub Pages & Packages</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-cyan">
+        <div class="card-icon">🌐</div>
+        <h3>GitHub Pages</h3>
+        <p>Host website tĩnh miễn phí thẳng từ repo. Domain: <code>user.github.io/repo</code>. Hỗ trợ custom domain. Tự deploy khi push code.</p>
+      </div>
+      <div class="card card-accent card-accent-purple">
+        <div class="card-icon">📦</div>
+        <h3>GitHub Packages</h3>
+        <p>Registry lưu trữ package (npm, Docker, Maven...) private trong org. Team dùng chung package mà không public lên internet.</p>
+      </div>
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">🏷️</div>
+        <h3>Releases & Tags</h3>
+        <p>Đánh version cho code (v1.0.0, v2.1.3). Đính kèm file binary, changelog. Người dùng download đúng version họ cần.</p>
+      </div>
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">🔐</div>
+        <h3>Secrets & Variables</h3>
+        <p>Lưu API key, password trong Settings → Secrets. Actions dùng được nhưng không ai đọc được giá trị thật. An toàn cho CI/CD.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-blue" style="margin-top:20px;">
+      <div class="callout-icon">🔗</div>
+      <div class="callout-body"><strong>Custom domain cho GitHub Pages:</strong> Mua domain → trỏ DNS về GitHub → thêm file CNAME trong repo → bật HTTPS. Xong. Website của bạn chạy trên domain riêng, miễn phí hosting.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: ADVANCED -->
+  <div class="section section-color-red" id="advanced">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Tính năng nâng cao</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-red">
+        <div class="card-icon">🔍</div>
+        <h3>Code Search</h3>
+        <p>Tìm kiếm code toàn bộ GitHub (public repos). Dùng syntax đặc biệt: <code>language:python</code>, <code>org:microsoft</code>, <code>filename:.env</code>...</p>
+      </div>
+      <div class="card card-accent card-accent-orange">
+        <div class="card-icon">📊</div>
+        <h3>Insights & Analytics</h3>
+        <p>Thống kê repo: contributor activity, traffic (view, clone), dependency graph, security alerts. Dân BI sẽ thích tab này.</p>
+      </div>
+      <div class="card card-accent card-accent-yellow">
+        <div class="card-icon">🛡️</div>
+        <h3>Dependabot</h3>
+        <p>Bot tự động tạo PR cập nhật dependency khi có version mới hoặc phát hiện lỗ hổng bảo mật. Bật 1 lần, chạy mãi.</p>
+      </div>
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">🌍</div>
+        <h3>Codespaces</h3>
+        <p>VS Code chạy thẳng trên browser, môi trường dev đầy đủ không cần cài gì trên máy. Phù hợp onboard thành viên mới nhanh.</p>
+      </div>
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">🤖</div>
+        <h3>Copilot</h3>
+        <p>AI suggest code, giải thích code, viết test tự động, review PR. Tích hợp thẳng vào VS Code và GitHub UI.</p>
+      </div>
+      <div class="card card-accent card-accent-purple">
+        <div class="card-icon">📡</div>
+        <h3>Webhooks & API</h3>
+        <p>Gọi API GitHub để tự động hoá: tạo issue, comment PR, trigger workflow từ hệ thống ngoài. REST + GraphQL API đầy đủ.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <p class="prose" style="margin-bottom:12px;"><strong>Git nâng cao — những lệnh power user:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Lệnh</th><th>Dùng để làm gì</th></tr>
+        <tr><td>git rebase</td><td>Viết lại lịch sử commit cho gọn hơn trước khi merge</td></tr>
+        <tr><td>git cherry-pick</td><td>Lấy đúng 1 commit từ branch khác áp vào branch hiện tại</td></tr>
+        <tr><td>git bisect</td><td>Tìm commit nào gây ra bug bằng binary search</td></tr>
+        <tr><td>git submodule</td><td>Nhúng 1 repo khác vào trong repo của bạn</td></tr>
+        <tr><td>git worktree</td><td>Checkout nhiều branch cùng lúc vào folder khác nhau</td></tr>
+        <tr><td>git reflog</td><td>Xem lịch sử mọi thao tác — cứu được code tưởng đã mất</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 8: CLI & TOOLS -->
+  <div class="section section-color-blue" id="cli">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Tools & Ecosystem</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card card-accent card-accent-blue">
+        <div class="card-icon">⌨️</div>
+        <h3>GitHub CLI (gh)</h3>
+        <p>Làm mọi thứ trên GitHub từ terminal: tạo PR, merge, xem issue, trigger workflow. Nhanh hơn vào web.</p>
+      </div>
+      <div class="card card-accent card-accent-green">
+        <div class="card-icon">🖥️</div>
+        <h3>GitHub Desktop</h3>
+        <p>App GUI cho Mac/Windows. Không cần gõ lệnh, kéo thả, visualize branch tree. Phù hợp người mới bắt đầu.</p>
+      </div>
+      <div class="card card-accent card-accent-orange">
+        <div class="card-icon">📝</div>
+        <h3>VS Code Integration</h3>
+        <p>Extension GitLens: xem blame, history từng dòng, compare branch trực tiếp trong editor. Không cần ra terminal.</p>
+      </div>
+      <div class="card card-accent card-accent-purple">
+        <div class="card-icon">🔗</div>
+        <h3>Integrations</h3>
+        <p>Kết nối với Slack, Jira, Figma, Notion, Linear, Vercel, Netlify, AWS... qua Marketplace hoặc Webhooks.</p>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dot" style="background:#ff5f57"></div>
+        <div class="code-dot" style="background:#febc2e"></div>
+        <div class="code-dot" style="background:#28c840"></div>
+        GitHub CLI — các lệnh hay dùng
+      </div>
+      <div class="code-body">
+<span class="cmt"># Tạo PR ngay từ terminal</span><br>
+<span class="cmd">gh pr create</span> --title <span class="str">"Fix login bug"</span> --body <span class="str">"closes #42"</span><br><br>
+<span class="cmt"># Xem và merge PR</span><br>
+<span class="cmd">gh pr list</span><br>
+<span class="cmd">gh pr merge</span> 42 --squash<br><br>
+<span class="cmt"># Xem issues</span><br>
+<span class="cmd">gh issue list</span> --label <span class="str">bug</span><br>
+<span class="cmd">gh issue create</span><br><br>
+<span class="cmt"># Trigger workflow thủ công</span><br>
+<span class="cmd">gh workflow run</span> <span class="str">deploy.yml</span>
+      </div>
+    </div>
+
+    <div class="callout callout-green" style="margin-top:20px;">
+      <div class="callout-icon">🗺️</div>
+      <div class="callout-body">
+        <strong>Learning path gợi ý cho bạn:</strong><br>
+        <strong>Tuần 1:</strong> Repo, commit, push/pull trên web UI<br>
+        <strong>Tuần 2:</strong> Branch, PR, merge conflict<br>
+        <strong>Tuần 3:</strong> GitHub Actions cơ bản (CI tự chạy test)<br>
+        <strong>Tuần 4:</strong> GitHub CLI + VS Code integration<br>
+        <strong>Tháng 2:</strong> Advanced git (rebase, cherry-pick), API/Webhooks
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  github-guide · made with Claude · <span id="footer-date"></span>
+</footer>
+
+<script>
+document.getElementById("footer-date").textContent = new Date().toLocaleDateString("vi-VN");
+</script>
+</body>
+</html>
